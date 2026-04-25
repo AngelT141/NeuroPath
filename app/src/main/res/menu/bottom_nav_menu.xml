@@ -16,11 +16,10 @@
     <item
         android:id="@+id/nav_resources"
         android:icon="@drawable/resources_icon"
-        android:title="sources
-" />
+        android:title="sources" />
 
     <item
-        android:id="@+id/nav_piky_eaters"
+        android:id="@+id/nav_picky_eaters"
         android:icon="@drawable/picky_eaters_icon"
         android:title="Picky Eaters" />
 
