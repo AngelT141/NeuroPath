@@ -12,21 +12,6 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <!-- Menú de navegación inferior -->
-        <androidx.viewpager2.widget.ViewPager2
-            android:id="@+id/viewPager"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_above="@id/bottom_navigation"/>
-
-        <com.google.android.material.bottomnavigation.BottomNavigationView
-            android:id="@+id/bottom_navigation"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_alignParentBottom="true"
-            app:menu="@menu/bottom_nav_menu"
-            app:labelVisibilityMode="labeled" />
-
     </RelativeLayout>
 
     <RelativeLayout
@@ -79,7 +64,7 @@
                 android:layout_marginLeft="170dp"
                 android:textAlignment="center"
                 android:textSize="20dp"
-                android:text="Com\nun\nica\nción"
+                android:text="Comunicación"
                 android:textStyle="bold"
                 android:textColor="@color/black"
                 />
