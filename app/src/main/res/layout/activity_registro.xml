@@ -7,21 +7,35 @@
     android:layout_height="match_parent"
     android:background="@drawable/background_start">
 
+    <TextView
+        android:id="@+id/txtTituloApp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="NEUROPATH"
+        android:textColor="@color/white"
+        android:textSize="50sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="40dp"/>
 
         <androidx.cardview.widget.CardView
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="16dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
             app:cardCornerRadius="20dp"
-            app:cardBackgroundColor="@color/white"
-
+            app:cardBackgroundColor="#6799ff"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent">
 
+
+
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="590dp"
                 android:orientation="vertical"
                 android:padding="20dp">
 
@@ -29,144 +43,152 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
                     android:text="Regístrate"
-                    android:textColor="@color/black"
-                    android:textSize="28sp"
-                    android:textStyle="bold"
-                    android:layout_gravity="center_horizontal"/>
+                    android:textColor="@color/white"
+                    android:textSize="33sp"
+                    android:textStyle="bold" />
 
                 <View
                     android:layout_width="match_parent"
-                    android:layout_height="20dp"/>
+                    android:layout_height="18dp" />
 
                 <!-- NOMBRE -->
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Nombre completo"
-                    android:textSize="14sp"
-                    android:textColor="@android:color/black"/>
 
-                <EditText
-                    android:id="@+id/etnom"
+
+                <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textPersonName"
-                    android:backgroundTint="@color/black"/>
+                    android:hint="Nombre completo"
+                    app:hintTextColor="@color/white">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etnom"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/white"
+                        android:inputType="textPersonName"/>
+
+                </com.google.android.material.textfield.TextInputLayout>
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="15dp" />
 
                 <!-- CORREO -->
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:text="Correo electrónico"
-                    android:textSize="14sp"
-                    android:textColor="@color/black"/>
-
-                <EditText
-                    android:id="@+id/correo"
+                <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textEmailAddress"
-                    android:backgroundTint="@color/black"/>
+                    android:hint="Correo electrónico"
+                    app:hintTextColor="@color/white">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/correo"
+                        android:layout_width="match_parent"
+                        android:layout_height="51dp"
+                        android:inputType="textEmailAddress"
+                        android:textColor="@color/white" />
+
+                </com.google.android.material.textfield.TextInputLayout>
 
                 <!-- CONTRASEÑA -->
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:text="Contraseña"
-                    android:textSize="14sp"
-                    android:textColor="@color/black"/>
-
-                <EditText
-                    android:id="@+id/etcontra"
+                <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textPassword"
-                    android:backgroundTint="@color/black"/>
+                    android:layout_marginTop="16dp"
+                    android:hint="Contraseña"
+                    app:endIconMode="password_toggle">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etcontra"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textPassword"
+                        android:textColor="@color/white"/>
+
+                </com.google.android.material.textfield.TextInputLayout>
 
                 <!-- CONFIRMAR -->
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:text="Confirmar contraseña"
-                    android:textSize="14sp"
-                    android:textColor="@color/black"/>
-
-                <EditText
-                    android:id="@+id/etconfircontra"
+                <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textPassword"
-                    android:backgroundTint="@color/black"/>
+                    android:layout_marginTop="16dp"
+                    android:hint="Confirmar contraseña"
+                    app:endIconMode="password_toggle">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etconfircontra"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textPassword"
+                        android:textColor="@color/white"/>
+
+                </com.google.android.material.textfield.TextInputLayout>
 
                 <!-- BOTÓN -->
                 <Button
                     android:id="@+id/btnregist"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Regístrate"
-                    android:textSize="18sp"
                     android:layout_marginTop="20dp"
-                    android:backgroundTint="#47bdff"
-                    android:textColor="@android:color/white"/>
+                    android:backgroundTint="@color/white"
+                    android:text="Regístrate"
+                    android:textColor="#6799ff"
+                    android:textSize="20sp" />
 
                 <!-- REDES -->
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center"
                     android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="16dp">
+                    android:layout_marginTop="16dp"
+                    android:gravity="center"
+                    android:orientation="horizontal">
 
                     <ImageButton
                         android:layout_width="40dp"
                         android:layout_height="40dp"
-                        android:background="@drawable/googleicon"
-                        android:layout_marginEnd="16dp"/>
+                        android:layout_marginEnd="16dp"
+                        android:background="@drawable/googleicon" />
 
                     <ImageButton
                         android:layout_width="40dp"
                         android:layout_height="40dp"
-                        android:background="@drawable/facebook_icon"
-                        android:layout_marginEnd="16dp"/>
+                        android:layout_marginEnd="16dp"
+                        android:background="@drawable/facebook_icon" />
 
                     <ImageButton
                         android:layout_width="40dp"
                         android:layout_height="40dp"
-                        android:background="@drawable/twitter_icon"/>
+                        android:background="@drawable/twitter_icon" />
                 </LinearLayout>
 
                 <!-- LOGIN -->
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
                     android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="16dp">
+                    android:layout_marginTop="16dp"
+                    android:orientation="vertical">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="¿Ya tienes una cuenta?"
-                        android:textColor="@color/black"/>
+                        android:textColor="@color/black" />
 
                     <TextView
                         android:id="@+id/txtiniciarsesion"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Inicia Sesión"
-                        android:textStyle="bold"
-                        android:textSize="16sp"
-                        android:textColor="#ff7a71"
                         android:layout_gravity="center_horizontal"
                         android:clickable="true"
                         android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground"
                         android:padding="8dp"
-                        android:foreground="?attr/selectableItemBackground"/>
+                        android:text="Inicia Sesión"
+                        android:textColor="#ff7a71"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
                 </LinearLayout>
 
             </LinearLayout>

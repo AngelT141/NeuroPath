@@ -1,16 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="360dp"
-    android:height="640dp"
-    android:viewportWidth="360"
-    android:viewportHeight="640"
-    >
-    <path
-        android:fillColor="#47bdff"
-        android:pathData="M0,500 C100,200 260,600 360,250 L360,640 L0,640 Z"
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
 
-        />
+    <!-- FONDO AZUL -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#afd7ff"/>
+        </shape>
+    </item>
 
+    <!-- TU CURVA -->
+    <item>
+        <vector
+            android:width="360dp"
+            android:height="640dp"
+            android:viewportWidth="360"
+            android:viewportHeight="640">
 
+            <path
+                android:fillColor="#548cff"
+                android:pathData="M0,500 C100,200 260,600 360,250 L360,640 L0,640 Z"/>
+        </vector>
+    </item>
 
-</vector>
+</layer-list>
