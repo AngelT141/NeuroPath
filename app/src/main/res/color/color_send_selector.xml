@@ -1,0 +1,4 @@
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="#25D366" android:state_enabled="true"/> <!-- verde WhatsApp -->
+    <item android:color="#BDBDBD"/> <!-- gris -->
+</selector>

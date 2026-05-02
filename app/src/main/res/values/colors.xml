@@ -3,4 +3,7 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="my_primary_color"> #47bdff</color>
+    <color name="colorSend">#0E7C26</color>
+
+
 </resources>

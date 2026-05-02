@@ -1,6 +1,7 @@
 package com.example.apptea;
 
 import android.os.Bundle;
+import android.widget.PopupMenu;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
@@ -9,12 +10,12 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class Activity_Main extends AppCompatActivity {
 
-    // 🔥 Instancias únicas de fragments (NO se recrean)
     private Fragment_home homeFragment = new Fragment_home();
     private Fragment_conductas conductasFragment = new Fragment_conductas();
     private Fragment_rutina rutinaFragment = new Fragment_rutina();
     private Fragment_Recursos recursosFragment = new Fragment_Recursos();
     private Fragment_pickyeaters pickyFragment = new Fragment_pickyeaters();
+    private Fragment_Foro foroFragment = new Fragment_Foro(); // 🔥 NUEVO
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -23,33 +24,50 @@ public class Activity_Main extends AppCompatActivity {
 
         BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
 
-        // 🔥 Fragment inicial (Home)
         if (savedInstanceState == null) {
             loadFragment(homeFragment);
         }
 
         bottomNav.setOnItemSelectedListener(item -> {
 
-            Fragment fragment = null;
+            int id = item.getItemId();
 
-            if (item.getItemId() == R.id.nav_home) {
-                fragment = homeFragment;
+            if (id == R.id.nav_home) {
+                loadFragment(homeFragment);
+                return true;
 
-            } else if (item.getItemId() == R.id.nav_conductas) {
-                fragment = conductasFragment;
+            } else if (id == R.id.nav_conductas) {
+                loadFragment(conductasFragment);
+                return true;
 
-            } else if (item.getItemId() == R.id.nav_rutina) {
-                fragment = rutinaFragment;
+            } else if (id == R.id.nav_rutina) {
+                loadFragment(rutinaFragment);
+                return true;
 
-            } else if (item.getItemId() == R.id.nav_resources) {
-                fragment = recursosFragment;
+            } else if (id == R.id.nav_foro) {
+                loadFragment(foroFragment); // 🔥 CAMBIO AQUÍ
+                return true;
 
-            } else if (item.getItemId() == R.id.nav_picky_eaters) {
-                fragment = pickyFragment;
-            }
+            } else if (id == R.id.nav_more) {
 
-            if (fragment != null) {
-                loadFragment(fragment);
+                PopupMenu popup = new PopupMenu(this, bottomNav);
+                popup.getMenuInflater().inflate(R.menu.menu_more, popup.getMenu());
+
+                popup.setOnMenuItemClickListener(menuItem -> {
+
+                    if (menuItem.getItemId() == R.id.nav_resources) {
+                        loadFragment(recursosFragment);
+                        return true;
+
+                    } else if (menuItem.getItemId() == R.id.nav_picky_eaters) {
+                        loadFragment(pickyFragment);
+                        return true;
+                    }
+
+                    return false;
+                });
+
+                popup.show();
                 return true;
             }
 
@@ -57,7 +75,6 @@ public class Activity_Main extends AppCompatActivity {
         });
     }
 
-    // 🔥 Método reutilizable para cambiar fragments
     private void loadFragment(Fragment fragment) {
         getSupportFragmentManager()
                 .beginTransaction()
